@@ -184,7 +184,7 @@ function kui(){const on=$('kt').className==='o';document.body.classList.toggle('
 const kac=()=>{if(!K)kset('e');$('kt').className='o';kui()},kka=()=>{$('kt').className='';if(K==='i')return kset('');kui()};
 const $=i=>document.getElementById(i);
 let L='tr',G='B',P='salon',yaw=RM.salon.w,pit=-.03,fov=1.65,drawn=0;
-try{L=localStorage.getItem('ev-l')||(/^ro/.test(navigator.language)?'ro':/^tr/.test(navigator.language)?'tr':'en')}catch(e){}
+try{L=(/[?&]l=(ro|en|tr)\b/.exec(location.search)||[])[1]||localStorage.getItem('ev-l')||(/^ro/.test(navigator.language)?'ro':/^tr/.test(navigator.language)?'tr':'en')}catch(e){}
 // her oda 6 düz kareden oluşan küp; ekran kartı gerekmez
 let cv=$('c'),tex={},btn=[],job=0,mv=0;
 const FC=[[[1,0,0],[0,-1,0],[0,0,1]],[[0,0,-1],[0,-1,0],[1,0,0]],[[0,0,1],[0,-1,0],[-1,0,0]],[[-1,0,0],[0,-1,0],[0,0,-1]],[[1,0,0],[0,0,1],[0,-1,0]],[[1,0,0],[0,0,-1],[0,1,0]]],KX=1.004;
@@ -225,7 +225,7 @@ const OG=[['antre','Antre','Hall','Hol'],['salon','Salon','Living room','Living'
  AG={koridor:[['kor0','Giriş','Start','Intrare'],['koridor','Orta','Middle','Mijloc'],['kor2','Son','End','Capăt']],eb2:[['eb2','Kapı','Door','Ușă'],['eb1','Pencere','Window','Fereastră']],b2:[['b1','Sol','Left','Stânga'],['b6','2','2','2'],['b2','3','3','3'],['b5','4','4','4'],['b3','Sağ','Right','Dreapta']]};
 const bekle=ms=>new Promise(o=>setTimeout(o,ms));
 const iz=[];let gd=0;
-const SUR='392a85bbc1';let yeni='',bk=0,son_=performance.now();
+const SUR='4592492408';let yeni='',bk=0,son_=performance.now();
 async function bak(z){if(yeni||!z&&Date.now()-bk<4000)return;bk=Date.now();try{const q=await fetch('v.json?'+bk,{cache:'no-store'});if(q.ok){const j=await q.json();if(j.v&&j.v!==SUR)yeni=j.v}}catch{}}
 function yenile(){if(!yeni||$('kt').className||$('s').className||$('u').className||pt.size||eski)return;try{const [v,z]=JSON.parse(sessionStorage.getItem('ev-y')||'["",0]');if(v===yeni&&Date.now()-z<12e4)return;sessionStorage.setItem('ev-y',JSON.stringify([yeni,Date.now()]));sessionStorage.setItem('ev-d',JSON.stringify({n:P,y:yaw,p:pit,f:fov,G,iz}))}catch{return}location.replace(location.pathname+'?v='+yeni+'#'+P)}
 async function go(n,ge){son_=performance.now();const b=bak(1);await go1(n,ge);await b;if(yeni)setTimeout(yenile,650)}
